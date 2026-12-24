@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helmhaven: know what to fix first in your homelab</title>
+<meta name="description" content="See what's wrong in your homelab and fix it from your phone. Helmhaven knows which flaws attackers are using, installs the update, and puts things back if something breaks. Free and open source.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://helmhaven.app/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Helmhaven">
+<meta property="og:title" content="Know what to fix first. Fix it from your phone.">
+<meta property="og:description" content="A calm dashboard for your homelab that patches it, and puts things back if something breaks. Coming soon, free and open source.">
+<meta property="og:url" content="https://helmhaven.app/">
+<meta property="og:image" content="https://helmhaven.app/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="wrap top">
+  <a class="brand" href="/"><img src="/img/helmet.webp" alt="" width="46" height="38"><span>HELMHAVEN</span></a>
+  <a class="plain" href="https://github.com/helmhaven/helmhaven">GitHub</a>
+</header>
+
+<main id="main">
+<section class="wrap hero">
+  <div class="hero__words">
+    <h1>Know what to fix first. Fix it from your phone.</h1>
+    <p class="lead">Helmhaven puts your media, servers and apps on one calm screen. It knows which flaws attackers are using, installs the update, and puts things back if something breaks.</p>
+    <div class="act"><a class="cta" href="https://github.com/helmhaven/helmhaven">Follow it on GitHub</a><span>Coming soon. Free and open source.</span></div>
+  </div>
+  <div class="hero__demo">
+    <div class="phone" id="phone">
+      <div class="phone__page">
+        <div class="phone__top"><img src="/img/helmet-security.webp" alt="" width="34" height="28"><strong>Security</strong><button type="button" class="small" id="over" hidden>Start over</button></div>
+        <div class="card" id="fix">
+          <div class="card__head"><strong class="bad" id="fix-title">Fix now</strong><small id="fix-sub">Used by attackers. Quick ones first</small></div>
+          <div class="row" data-row="media-server"><div><strong>media-server</strong><small>Package updates</small></div><button type="button" class="go" aria-label="Preview the update for media-server">Preview</button></div>
+          <div class="row" data-row="subtitles"><div><strong>subtitles</strong><small>App on media-server</small></div><button type="button" class="go" aria-label="Preview the update for subtitles">Preview</button></div>
+        </div>
+        <div class="card line"><div><strong class="warn">This week</strong><small>Serious, not known to be exploited</small></div><b class="warn">2</b></div>
+        <div class="card line"><div><strong>When you like</strong><small>Ordinary updates</small></div><b>4</b></div>
+        <div class="card line"><div><strong>Backups</strong><small>Last night, every machine</small></div><b class="good">Healthy</b></div>
+      </div>
+      <div class="shade" id="shade" hidden></div>
+      <div class="sheet" id="sheet" role="dialog" aria-labelledby="sheet-title" hidden></div>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">A demo with made-up data.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap split">
+  <div class="split__words">
+    <h2>A hundred flaws isn't a to-do list</h2>
+    <p>Most scanners stop at the wall of numbers. Helmhaven asks two more questions: are attackers using this one, and can the internet reach that machine?</p>
+  </div>
+  <div class="panel">
+    <div class="chips" role="group" aria-label="Narrow the list" id="stages"><button type="button" aria-pressed="true">All of them</button><button type="button" aria-pressed="false">Used by attackers</button><button type="button" aria-pressed="false">And reachable</button></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p class="say" id="stage-say" aria-live="polite">100 known flaws. Where would you start?</p>
+    <small>An example, not real numbers.</small>
+  </div>
+</div></section>
+
+<section class="wrap split split--tall">
+  <div class="split__words">
+    <h2>Every update has a way back</h2>
+    <p>Before anything changes, Proxmox takes a snapshot of the whole machine. If the new version doesn't come up healthy, Helmhaven goes back to it by itself and tells you.</p>
+  </div>
+  <div class="panel">
+    <div class="chips" role="group" aria-label="How the update goes" id="outcomes"><button type="button" aria-pressed="true">It works</button><button type="button" aria-pressed="false">It breaks</button></div>
+    <ol class="story" id="story" aria-live="polite">
+      <li><time>9:41</time><div><strong>Snapshot taken</strong><small>The whole machine, just before</small></div></li>
+      <li><time>9:42</time><div><strong>Update installed</strong><small>14 packages</small></div></li>
+      <li><time>9:43</time><div><strong>Checked</strong><small>New versions running, nothing stopped</small></div></li>
+      <li><time>9:43</time><div><strong class="good">Patched</strong><small>You get a message that it's done</small></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band"><div class="wrap block">
+  <h2>The rest of your homelab is here too</h2>
+  <p>Downloads, requests, servers and containers, so you don't open nine apps to find out if everything is fine. When it is, the page stays short.</p>
+  <div class="app">
+    <div class="app__menu" role="group" aria-label="Areas of the app" id="areas">
+      <div class="app__brand"><img src="/img/helmet.webp" alt="" width="32" height="27"><span>HELMHAVEN</span></div>
+      <button type="button" aria-pressed="true">Overview</button><button type="button" aria-pressed="false">Media</button><button type="button" aria-pressed="false">Servers</button>
+    </div>
+    <div class="app__page" id="area">
+      <strong class="app__title">Overview</strong><span class="good">Everything is healthy</span>
+      <div class="card list"><strong>Media</strong>
+        <div class="row"><div><strong>Jellyfin</strong><small>7 of 7 checks</small></div><b class="good">Healthy</b></div>
+        <div class="row"><div><strong>Sonarr</strong><small>5 of 5 checks</small></div><b class="good">Healthy</b></div>
+        <div class="row"><div><strong>Radarr</strong><small>5 of 5 checks</small></div><b class="good">Healthy</b></div>
+        <div class="row"><div><strong>Prowlarr</strong><small>3 of 3 checks</small></div><b class="good">Healthy</b></div>
+        <div class="row"><div><strong>qBittorrent</strong><small>3 of 3 checks</small></div><b class="good">Healthy</b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap helmy">
+  <img src="/img/helmy.webp" alt="Helmy, a small armoured helper in a horned helmet, waving" width="280" height="252" loading="lazy">
+  <div>
+    <h2>Ask Helmy</h2>
+    <p>He runs on a small AI model on your own hardware, so your questions stay at home. What he suggests waits for your yes, unless you wrote a rule for it. Don't want him? Leave him off.</p>
+    <div class="chips chips--ask" role="group" aria-label="Questions for Helmy" id="asks"><button type="button" aria-pressed="true">Anything happen overnight?</button><button type="button" aria-pressed="false">Is everything backed up?</button><button type="button" aria-pressed="false">What needs patching?</button></div>
+    <p class="answer" id="answer" aria-live="polite">Sonarr was down from 2:10 to 2:14 AM. I restarted it, because your rule allows that. It has been healthy since.</p>
+  </div>
+</section>
+
+<section class="facts"><div class="wrap facts__in">
+  <div><h3>Works with</h3><p>Proxmox, Portainer, Jellyfin, Seerr, Sonarr, Radarr, Prowlarr, Bazarr and qBittorrent.</p></div>
+  <div><h3>Add if you like</h3><p>Caddy or Cloudflare tells it what the internet can reach. Wazuh and CrowdSec let it spot and block attacks. It works without any of them.</p></div>
+  <div><h3>Good to know</h3><p>It updates Debian and Ubuntu machines on Proxmox, and the Docker apps on them.</p></div>
+</div></section>
+
+<section class="last"><div class="wrap last__in">
+  <img src="/img/helmet.webp" alt="" width="150" height="125" loading="lazy">
+  <div><h2>Be there when it's ready</h2><p>On GitHub, press Watch, then Custom, then Releases. You'll hear about the first one.</p></div>
+  <a class="cta" href="https://github.com/helmhaven/helmhaven">Follow it on GitHub</a>
+</div></section>
+</main>
+
+<footer class="wrap foot"><p>Helmhaven is free and open source under the AGPL 3.0. It isn't made or endorsed by the projects it works with. Their names belong to them. The screens on this page are a demo with made-up data. This site has no cookies and no trackers.</p></footer>
+</body>
+</html>
