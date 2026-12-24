@@ -6,3 +6,8 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The demo is the whole app, so it needs a little more than these pages do. It still can't reach any other site.
+/demo/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; trusted-types helmsman-render demo-start; require-trusted-types-for 'script'

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090b" />
+    <meta
+      name="description"
+      content="A private, local-first operations center for your media and infrastructure stack."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; trusted-types helmsman-render demo-start; require-trusted-types-for 'script'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src http: https:"
+    />
+    <link rel="icon" href="./assets/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./src/ui/operations.css" />
+    <link rel="stylesheet" href="./src/ui/control.css" />
+    <link rel="stylesheet" href="./src/ui/logging.css" />
+    <link rel="stylesheet" href="./src/ui/retro.css" />
+    <link rel="stylesheet" href="./src/ui/obsidian-glass.css" />
+    <link rel="stylesheet" href="./src/ui/network-map.css" />
+    <link rel="stylesheet" href="./src/ui/selftest.css" />
+    <link rel="stylesheet" href="./src/ui/launchpad.css" />
+    <link rel="stylesheet" href="./src/ui/security.css" />
+    <link rel="stylesheet" href="./src/ui/fixes.css" />
+    <link rel="stylesheet" href="./src/ui/themes.css" />
+    <link rel="stylesheet" href="./src/ui/calm.css" />
+    <link rel="stylesheet" href="./src/ui/calm/default.css" />
+    <script src="./src/theme-boot.js"></script>
+    <title>Helmhaven demo</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body av-disable="true">
+<div id="demo-strip" data-says="A demo with made-up data."><span>A demo with made-up data.</span><button type="button" id="demo-over">Start over</button><a href="/">Helmhaven</a></div>
+<p id="demo-note" role="status" hidden>On your own server this opens the real thing.</p>
+    <a class="skip-link" id="skip-link" href="#main-content">Skip to main content</a>
+    <div id="app" class="app-shell">
+      <aside class="sidebar" id="primary-sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#/overview" aria-label="Helmhaven media overview">
+          <span class="brand-lockup" aria-hidden="true">
+            <img src="./assets/helmsman-logo.png" alt="" width="351" height="231" />
+            <span class="brand-wordmark">HELMHAVEN</span>
+          </span>
+        </a>
+
+        <button class="sidebar-toggle" type="button" data-action="toggle-sidebar" aria-controls="sidebar-navigation" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        </button>
+
+        <div class="sidebar-scroll-region">
+          <div class="world-switch" role="group" aria-label="Workspace">
+            <button class="world-option" type="button" data-action="switch-workspace" data-workspace="system" aria-pressed="false" aria-label="Combined overview">
+              <span class="world-dot world-dot--system" aria-hidden="true"></span>
+              <span class="world-option__label">Overview</span>
+            </button>
+            <button class="world-option is-active" type="button" data-action="switch-workspace" data-workspace="media" aria-pressed="true" aria-label="Media workspace">
+              <span class="world-dot" aria-hidden="true"></span>
+              <span class="world-option__label">Media</span>
+            </button>
+            <button class="world-option" type="button" data-action="switch-workspace" data-workspace="infrastructure" aria-pressed="false" aria-label="Infrastructure workspace">
+              <span class="world-dot world-dot--infrastructure" aria-hidden="true"></span>
+              <span class="world-option__label">Infrastructure</span>
+            </button>
+            <button class="world-option" type="button" data-action="switch-workspace" data-workspace="security" aria-pressed="false" aria-label="Security workspace">
+              <span class="world-dot world-dot--security" aria-hidden="true"></span>
+              <span class="world-option__label">Security</span>
+            </button>
+          </div>
+
+          <nav class="nav-list" id="sidebar-navigation">
+          <a class="nav-item workspace-system-only" hidden href="#/system" data-route="system" aria-label="Combined system overview">
+            <svg aria-hidden="true"><use href="#icon-home"></use></svg><span>Overview</span>
+          </a>
+          <a class="nav-item workspace-media-only" href="#/overview" data-route="overview" aria-label="Media overview">
+            <svg aria-hidden="true"><use href="#icon-home"></use></svg><span>Overview</span>
+          </a>
+          <a class="nav-item workspace-media-only" href="#/discover" data-route="discover" aria-label="Discover media">
+            <svg aria-hidden="true"><use href="#icon-compass"></use></svg><span>Discover</span>
+          </a>
+          <a class="nav-item workspace-media-only" href="#/library" data-route="library" aria-label="Media library">
+            <svg aria-hidden="true"><use href="#icon-library"></use></svg><span>Library</span>
+          </a>
+          <a class="nav-item workspace-media-only" href="#/requests" data-route="requests" aria-label="Media requests">
+            <svg aria-hidden="true"><use href="#icon-inbox"></use></svg><span>Requests</span>
+          </a>
+          <a class="nav-item workspace-media-only" href="#/activity" data-route="activity" aria-label="Media activity">
+            <svg aria-hidden="true"><use href="#icon-download"></use></svg><span>Activity</span>
+          </a>
+          <a class="nav-item workspace-media-only" href="#/calendar" data-route="calendar" aria-label="Media calendar">
+            <svg aria-hidden="true"><use href="#icon-calendar"></use></svg><span>Calendar</span>
+          </a>
+          <a class="nav-item workspace-media-only" href="#/health" data-route="health" aria-label="Media health">
+            <svg aria-hidden="true"><use href="#icon-shield"></use></svg><span>Health</span>
+            <span class="nav-count" id="incident-count">0</span>
+          </a>
+          <a class="nav-item workspace-media-only" href="#/connections" data-route="connections" aria-label="Media connections">
+            <svg aria-hidden="true"><use href="#icon-link"></use></svg><span>Connections</span>
+          </a>
+          <a class="nav-item workspace-infrastructure-only" hidden href="#/overview" data-route="overview" aria-label="Infrastructure overview">
+            <svg aria-hidden="true"><use href="#icon-home"></use></svg><span>Overview</span>
+          </a>
+          <a class="nav-item workspace-infrastructure-only" hidden href="#/connectors" data-route="connectors" aria-label="Infrastructure connectors">
+            <svg aria-hidden="true"><use href="#icon-link"></use></svg><span>Connectors</span>
+          </a>
+          <a class="nav-item workspace-infrastructure-only" hidden href="#/proxmox" data-route="proxmox" data-service-nav="proxmox" aria-label="Proxmox">
+            <img src="./assets/services/proxmox.png" width="536" height="465" alt="" aria-hidden="true" /><span>Proxmox</span>
+          </a>
+          <a class="nav-item workspace-infrastructure-only" hidden href="#/workloads" data-route="workloads" data-service-nav="proxmox" aria-label="Virtual machines and containers">
+            <svg aria-hidden="true"><use href="#icon-library"></use></svg><span>Workloads</span>
+          </a>
+          <a class="nav-item workspace-infrastructure-only" hidden href="#/portainer" data-route="portainer" data-service-nav="portainer" aria-label="Portainer containers">
+            <img src="./assets/services/portainer.svg" width="168" height="219" alt="" aria-hidden="true" /><span>Portainer</span>
+          </a>
+          <a class="nav-item workspace-infrastructure-only" hidden href="#/network" data-route="network" aria-label="Network model">
+            <svg aria-hidden="true"><use href="#icon-network"></use></svg><span>Network</span>
+          </a>
+          <a class="nav-item workspace-infrastructure-only" hidden href="#/incidents" data-route="incidents" aria-label="Infrastructure incidents">
+            <svg aria-hidden="true"><use href="#icon-shield"></use></svg><span>Incidents</span>
+            <span class="nav-count" data-infrastructure-incident-count>0</span>
+          </a>
+          <a class="nav-item workspace-security-only" hidden href="#/overview" data-route="overview" aria-label="Security overview">
+            <svg aria-hidden="true"><use href="#icon-shield"></use></svg><span>Overview</span>
+          </a>
+          <a class="nav-item workspace-security-only" hidden href="#/security-incidents" data-route="security-incidents" aria-label="Security incidents">
+            <svg aria-hidden="true"><use href="#icon-bell"></use></svg><span>Incidents</span>
+          </a>
+          <a class="nav-item workspace-security-only" hidden href="#/security-patching" data-route="security-patching" aria-label="Security patching">
+            <svg aria-hidden="true"><use href="#icon-package"></use></svg><span>Patching</span>
+          </a>
+          <a class="nav-item workspace-security-only" hidden href="#/in-depth" data-route="in-depth" aria-label="Security in depth">
+            <svg aria-hidden="true"><use href="#icon-server"></use></svg><span>In Depth</span>
+          </a>
+          <a class="nav-item workspace-system-only" hidden href="#/launchpad" data-route="launchpad" aria-label="Launchpad">
+            <svg aria-hidden="true"><use href="#icon-launchpad"></use></svg><span>Launchpad</span>
+          </a>
+          <a class="nav-item workspace-system-only" hidden href="#/manual" data-route="manual" aria-label="Manual">
+            <svg aria-hidden="true"><use href="#icon-book"></use></svg><span>Manual</span>
+          </a>
+          <a class="nav-item" href="#/logs" data-route="logs" aria-label="Logs">
+            <svg aria-hidden="true"><use href="#icon-logs"></use></svg><span>Logs</span>
+          </a>
+          </nav>
+
+          <div class="privacy-card">
+            <div class="privacy-card__icon">
+              <svg aria-hidden="true"><use href="#icon-shield"></use></svg>
+            </div>
+            <div>
+              <strong>Local by design</strong>
+              <span>Encrypted · No telemetry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <a class="nav-item settings-link" href="#/settings" data-route="settings" aria-label="Settings">
+            <svg aria-hidden="true"><use href="#icon-settings"></use></svg><span>Settings</span>
+          </a>
+        </div>
+      </aside>
+
+      <nav class="hm-side" id="calm-side" aria-label="Menu"></nav>
+
+      <header class="topbar">
+        <button class="hm-area" type="button" id="calm-area" data-action="hm-area-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="calm-area-menu"><img src="./assets/helmsman-logo.png" alt="" width="351" height="231" /><span class="hm-area__name"><strong id="calm-area-name">Overview</strong><small id="calm-area-under" hidden></small></span><svg aria-hidden="true"><use href="#icon-chevron"></use></svg></button>
+        <a class="mobile-brand" href="#/overview" aria-label="Helmhaven media overview">
+          <img src="./assets/helmsman-logo.png" alt="" width="351" height="231" />
+        </a>
+        <div class="topbar-title">
+          <span id="page-eyebrow">Media</span>
+          <h1 id="page-title">Overview</h1>
+        </div>
+        <div class="topbar-workspace-switch" role="group" aria-label="Workspace">
+          <button type="button" data-action="switch-workspace" data-workspace="system" aria-pressed="false">Overview</button>
+          <button type="button" class="is-active" data-action="switch-workspace" data-workspace="media" aria-pressed="true">Media</button>
+          <button type="button" data-action="switch-workspace" data-workspace="infrastructure" aria-pressed="false">Infrastructure</button>
+          <button type="button" data-action="switch-workspace" data-workspace="security" aria-pressed="false">Security</button>
+        </div>
+        <div class="global-search monitor-summary" id="monitor-summary" aria-label="Current health summary">
+          <span class="monitor-summary__metrics" data-monitor-media-summary>
+            <a class="monitor-summary__metric" href="#/connections" aria-label="Open media connection health">
+              <small>Connection health</small>
+              <span class="monitor-summary__value"><i class="health-dot is-checking" data-monitor-connection-dot aria-hidden="true"></i><strong data-monitor-connection-state>Checking</strong></span>
+              <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </a>
+            <a class="monitor-summary__metric" href="#/health" aria-label="Open media service health">
+              <small>Service health</small>
+              <span class="monitor-summary__value"><i class="health-dot is-checking" data-monitor-service-dot aria-hidden="true"></i><strong data-monitor-service-state>Checking</strong></span>
+              <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+            </a>
+          </span>
+          <a class="monitor-summary__single" href="#/incidents" data-monitor-infrastructure-summary hidden><i class="health-dot is-checking" data-monitor-infrastructure-dot aria-hidden="true"></i><span data-monitor-infrastructure-text>Infrastructure monitor starting…</span></a>
+          <a class="monitor-summary__single" href="#/system" data-monitor-system-summary hidden><i class="health-dot is-checking" data-monitor-system-dot aria-hidden="true"></i><span data-monitor-system-text>System monitor starting…</span></a>
+          <span class="monitor-summary__checked" data-monitor-checked>Container monitor starting…</span>
+          <i class="monitor-summary__mobile-dot health-dot is-checking" data-monitor-mobile-dot aria-hidden="true"></i>
+        </div>
+        <div class="topbar-actions">
+          <button class="hm-act" type="button" id="calm-act" data-action="hm-act" hidden><svg aria-hidden="true"><use href="#icon-refresh"></use></svg><span></span></button>
+          <div class="helmsman-search" id="helmsman-search" hidden>
+            <button class="icon-button helmsman-search__toggle" type="button" data-action="open-helmsman-search" aria-label="Search Helmhaven" title="Search Helmhaven">
+              <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+            </button>
+            <label class="helmsman-search__field" for="helmsman-search-input">
+              <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+              <span class="sr-only">Search Helmhaven</span>
+              <input id="helmsman-search-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="helmsman-search-results" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Search Helmhaven" />
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <div class="helmsman-search__panel" id="helmsman-search-results" role="listbox" aria-label="Search results" hidden></div>
+          </div>
+          <span class="preview-badge" id="mode-badge" hidden>Local container</span>
+          <a class="icon-button topbar-search-button" href="#/discover" aria-label="Search and discover media" title="Search and discover">
+            <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+          </a>
+          <button class="icon-button topbar-refresh" type="button" id="global-refresh" data-action="global-refresh" aria-label="Refresh everything now" title="Refresh everything now" hidden>
+            <svg aria-hidden="true"><use href="#icon-refresh"></use></svg>
+          </button>
+          <button class="icon-button" type="button" id="privacy-button" aria-label="Open health alerts" title="Health alerts">
+            <svg aria-hidden="true"><use href="#icon-bell"></use></svg>
+            <span class="secure-indicator" aria-hidden="true"></span>
+          </button>
+          <span class="topbar-profile-cluster">
+            <button class="icon-button profile-button topbar-settings-button" type="button" id="session-button" aria-label="Settings" title="Settings">
+              <svg aria-hidden="true"><use href="#icon-settings"></use></svg>
+            </button>
+            <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+          </span>
+          <span class="topbar-motto"><strong>Self-hosted.</strong><span>More media. Yours.</span></span>
+        </div>
+      </header>
+
+      <nav class="hm-subtabs" id="calm-tabs" aria-label="Pages in this area"></nav>
+
+      <main class="main-content" id="main-content" tabindex="-1"></main>
+
+      <nav class="hm-bar" id="calm-bar" aria-label="Pages"></nav>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a class="workspace-system-only" hidden href="#/system" data-route="system" aria-label="Combined system overview"><svg aria-hidden="true"><use href="#icon-home"></use></svg><span>Overview</span></a>
+        <a class="workspace-media-only" href="#/overview" data-route="overview" aria-label="Media overview"><svg aria-hidden="true"><use href="#icon-home"></use></svg><span>Overview</span></a>
+        <a class="workspace-media-only" href="#/discover" data-route="discover" aria-label="Discover media"><svg aria-hidden="true"><use href="#icon-compass"></use></svg><span>Discover</span></a>
+        <a class="workspace-media-only" href="#/library" data-route="library" aria-label="Media library"><svg aria-hidden="true"><use href="#icon-library"></use></svg><span>Library</span></a>
+        <a class="workspace-media-only" href="#/requests" data-route="requests" aria-label="Media requests"><svg aria-hidden="true"><use href="#icon-inbox"></use></svg><span>Requests</span></a>
+        <a class="workspace-media-only" href="#/activity" data-route="activity" aria-label="Media activity"><svg aria-hidden="true"><use href="#icon-download"></use></svg><span>Activity</span></a>
+        <a class="workspace-media-only" href="#/calendar" data-route="calendar" aria-label="Media calendar"><svg aria-hidden="true"><use href="#icon-calendar"></use></svg><span>Calendar</span></a>
+        <a class="workspace-media-only" href="#/health" data-route="health" aria-label="Media health"><svg aria-hidden="true"><use href="#icon-shield"></use></svg><span>Health</span></a>
+        <a class="workspace-media-only" href="#/connections" data-route="connections" aria-label="Media connections"><svg aria-hidden="true"><use href="#icon-link"></use></svg><span>Connections</span></a>
+        <a class="workspace-infrastructure-only" hidden href="#/overview" data-route="overview" aria-label="Infrastructure overview"><svg aria-hidden="true"><use href="#icon-home"></use></svg><span>Overview</span></a>
+        <a class="workspace-infrastructure-only" hidden href="#/connectors" data-route="connectors" aria-label="Infrastructure connectors"><svg aria-hidden="true"><use href="#icon-link"></use></svg><span>Connectors</span></a>
+        <a class="workspace-infrastructure-only" hidden href="#/proxmox" data-route="proxmox" data-service-nav="proxmox" aria-label="Proxmox"><img src="./assets/services/proxmox.png" width="536" height="465" alt="" aria-hidden="true" /><span>Proxmox</span></a>
+        <a class="workspace-infrastructure-only" hidden href="#/workloads" data-route="workloads" data-service-nav="proxmox" aria-label="Workloads"><svg aria-hidden="true"><use href="#icon-library"></use></svg><span>Workloads</span></a>
+        <a class="workspace-infrastructure-only" hidden href="#/portainer" data-route="portainer" data-service-nav="portainer" aria-label="Portainer containers"><img src="./assets/services/portainer.svg" width="168" height="219" alt="" aria-hidden="true" /><span>Portainer</span></a>
+        <a class="workspace-infrastructure-only" hidden href="#/network" data-route="network" aria-label="Network model"><svg aria-hidden="true"><use href="#icon-network"></use></svg><span>Network</span></a>
+        <a class="workspace-infrastructure-only" hidden href="#/incidents" data-route="incidents" aria-label="Infrastructure incidents"><svg aria-hidden="true"><use href="#icon-shield"></use></svg><span>Incidents</span></a>
+        <a class="workspace-security-only" hidden href="#/overview" data-route="overview" aria-label="Security overview"><svg aria-hidden="true"><use href="#icon-shield"></use></svg><span>Overview</span></a>
+        <a class="workspace-security-only" hidden href="#/security-incidents" data-route="security-incidents" aria-label="Security incidents"><svg aria-hidden="true"><use href="#icon-bell"></use></svg><span>Incidents</span></a>
+        <a class="workspace-security-only" hidden href="#/security-patching" data-route="security-patching" aria-label="Security patching"><svg aria-hidden="true"><use href="#icon-package"></use></svg><span>Patching</span></a>
+        <a class="workspace-security-only" hidden href="#/in-depth" data-route="in-depth" aria-label="Security in depth"><svg aria-hidden="true"><use href="#icon-server"></use></svg><span>In Depth</span></a>
+        <a class="workspace-system-only" hidden href="#/launchpad" data-route="launchpad" aria-label="Launchpad"><svg aria-hidden="true"><use href="#icon-launchpad"></use></svg><span>Launchpad</span></a>
+        <a class="workspace-system-only" hidden href="#/manual" data-route="manual" aria-label="Manual"><svg aria-hidden="true"><use href="#icon-book"></use></svg><span>Manual</span></a>
+        <a href="#/logs" data-route="logs" aria-label="Logs"><svg aria-hidden="true"><use href="#icon-logs"></use></svg><span>Logs</span></a>
+        <a href="#/settings" data-route="settings" aria-label="Settings"><svg aria-hidden="true"><use href="#icon-settings"></use></svg><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="hm-area-menu" id="calm-area-menu" hidden></div>
+    <div class="drawer-layer" id="drawer-layer" aria-hidden="true"></div>
+    <div class="modal-layer" id="modal-layer" aria-hidden="true"></div>
+    <div class="control-confirm-layer" id="control-confirm-layer" aria-hidden="true"></div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div class="sr-only" id="filter-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></symbol>
+      <symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+      <symbol id="icon-library" viewBox="0 0 24 24"><path d="M4 4h5v16H4zM10 4h4v16h-4zM16 5l4-1 2 15-4 1-2-15Z"/></symbol>
+      <symbol id="icon-inbox" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 14h4l2 3h4l2-3h4"/></symbol>
+      <symbol id="icon-package" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></symbol>
+      <symbol id="icon-logs" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a8 8 0 0 0-1.7-1L14.5 3h-5L9 6a8 8 0 0 0-1.7 1L5 6 3 9.5 5 11a7 7 0 0 0 0 2l-2 1.5L5 18l2.3-1a8 8 0 0 0 1.7 1l.5 3h5l.5-3a8 8 0 0 0 1.7-1l2.3 1 2-3.5-2-1.5a7 7 0 0 0 .1-1Z"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.4v.2"/></symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M18.5 12A7 7 0 0 0 6 7.5L4 12m2 0a7 7 0 0 0 12 4.5L20 12"/></symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-11Z"/></symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5Z"/></symbol>
+      <symbol id="icon-watch" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+      <symbol id="icon-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></symbol>
+      <symbol id="icon-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+      <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></symbol>
+      <symbol id="icon-agent" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13v1M15 13v1"/></symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></symbol>
+      <symbol id="icon-brush" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/></symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.1"/></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13ZM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13V4Z"/><path d="M6.5 8H9M6.5 11H9M15 8h2.5M15 11h2.5"/></symbol>
+      <symbol id="icon-launchpad" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+      <symbol id="icon-containers" viewBox="0 0 24 24"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v9M8 4.25l8 4.5"/></symbol>
+    </svg>
+
+    <script type="module" src="./start.js"></script>
+    <script type="module" src="./src/ui/glass-motion.js"></script>
+  </body>
+</html>
