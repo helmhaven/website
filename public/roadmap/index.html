@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helmhaven: what works and what's next</title>
+<meta name="description" content="What Helmhaven can do now, what has to be ready before the first release, and what may come after.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://helmhaven.app/roadmap/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="wrap top">
+  <a class="brand" href="/"><img src="/img/helmet.webp" alt="" width="46" height="38"><span>HELMHAVEN</span></a>
+  <nav><a class="plain" href="/demo/">Demo</a><a class="plain" href="https://github.com/helmhaven/helmhaven">GitHub</a></nav>
+</header>
+<main id="main" class="road">
+<div class="wrap road__top"><h1>What works and what's next</h1>
+<div class="act"><a class="cta" href="/demo/">Try the demo</a><span>No dates here. It's ready when it's ready.</span></div></div>
+<section class="wrap road__part"><div class="road__head"><h2 class="good">Working now</h2><p>Try most of it in the demo.</p></div>
+<ul class="road__list"><li><h3>Know what to fix first</h3><p>It finds known flaws and puts the ones attackers use at the top.</p></li><li><h3>Updates with a way back</h3><p>Debian and Ubuntu machines on Proxmox, and the Docker apps on them. A snapshot comes first, and it goes back by itself if the update fails.</p></li><li><h3>Everything on one screen</h3><p>Downloads, requests, servers, containers and backups.</p></li><li><h3>Works without Wazuh</h3><p>You need Proxmox and your machines. Wazuh and CrowdSec only add to it.</p></li><li><h3>Alerts on your phone</h3><p>Straight to an iPhone or iPad, or to any phone through Home Assistant.</p></li><li><h3>Helmy</h3><p>Ask about your homelab. He uses a small AI model on your own hardware.</p></li></ul></section>
+<section class="wrap road__part"><div class="road__head"><h2 class="warn">Before the first release</h2><p>What still has to be ready before we hand it to you.</p></div>
+<ul class="road__list"><li><h3>One command to install</h3><p>On Proxmox or with Docker.</p></li><li><h3>Its own sign-in</h3><p>Today you sign in with Jellyfin. That becomes a choice.</p></li><li><h3>Setup that finds your apps</h3><p>It looks for your apps and connects them, so you type fewer addresses and keys.</p></li><li><h3>Backup and update</h3><p>One command updates Helmhaven, and a bad update goes back.</p></li><li><h3>A page for add-ons</h3><p>See what you can add, what it brings and whether it's working. Take one away without breaking the rest.</p></li><li><h3>The code, in public</h3><p>All of it, with a guide and a clear list of what it can't do yet.</p></li></ul></section>
+<section class="wrap road__part"><div class="road__head"><h2>After that</h2><p>Not promised, and the order can change.</p></div>
+<ul class="road__list"><li><h3>Set up Wazuh for you</h3><p>Today you connect one you already have.</p></li><li><h3>Helmy with bigger models</h3><p>So he can answer longer questions if your hardware can take it.</p></li><li><h3>More than one Proxmox server</h3><p>For updating machines in homelabs with two or three.</p></li></ul></section>
+<div class="wrap road__end"><h2>Missing something?</h2><p>Tell us what you'd need before you'd run it at home.</p><a class="cta cta--quiet" href="https://github.com/helmhaven/helmhaven/issues">Open an issue on GitHub</a></div>
+</main>
+<footer class="wrap foot"><p>Helmhaven is free and open source under the AGPL 3.0. This site has no cookies and no trackers.</p></footer>
+</body>
+</html>

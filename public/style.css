@@ -77,3 +77,12 @@ a{color:var(--text)}button{font:inherit;color:inherit;margin:0;cursor:pointer;to
 .foot{padding-block:36px 48px}.foot p{max-width:60em;color:var(--muted);font-size:15px}
 .lost{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;min-height:100vh;padding-block:48px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top nav{display:flex;gap:24px}.soon{margin-top:18px;font-size:16px}
+.cta--quiet{border:1px solid var(--strong);background:#1f2126;color:var(--text)}.cta--quiet:hover{background:#2a2d33}
+.road__top{padding-block:56px 72px}.road__top h1{max-width:12em}
+.road__part{display:flex;flex-wrap:wrap;gap:28px 72px;padding-block:56px}.road__part::before{content:"";flex:0 0 100%;height:1px;background:var(--line)}
+.road__head{flex:1 1 300px}.road__head h2{font-size:clamp(28px,3.2vw,38px)}.road__head p{max-width:22em;margin-top:12px}
+.road__list{flex:2 1 520px;margin:0;padding:0;list-style:none}.road__list li{padding-block:18px}.road__list li:first-child{padding-top:4px}.road__list li+li{border-top:1px solid var(--soft-line)}.road__list h3{font-size:19px}.road__list p{margin-top:4px;font-size:17px}
+.road__end{padding-block:40px 112px}.road__end p{margin-block:16px 28px}
+@media (max-width:480px){.top nav{gap:16px}.brand span{display:none}}
