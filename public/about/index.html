@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helmhaven: what it is</title>
+<meta name="description" content="Helmhaven is a dashboard for your homelab. Helmhaven Security finds flaws and installs updates behind it. What each one does, and how they work together.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://helmhaven.app/about/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="wrap top">
+  <a class="brand" href="/"><img src="/img/helmet.webp" alt="" width="46" height="38"><span>HELMHAVEN</span></a>
+  <nav><a class="plain" href="/demo/">Demo</a><a class="plain" href="/roadmap/">Roadmap</a><a class="plain" href="/about/" aria-current="page">About</a><a class="plain" href="https://github.com/helmhaven/helmhaven">GitHub</a></nav>
+</header>
+<main id="main" class="about">
+<div class="wrap road__top"><h1>What Helmhaven is</h1>
+<p>Two programs for people who run servers at home. One shows you everything. The other keeps it patched.</p></div>
+<div class="wrap duo">
+<section class="card"><img src="/img/helmet.webp" alt="" width="92" height="77"><h2>Helmhaven</h2><p class="duo__what">The screen you look at</p>
+<p>A dashboard with your media apps, servers, containers and backups in one place. It tells you when something breaks, and you can fix common problems from your phone.</p>
+<p>Helmy is part of it. Ask him what's going on, and he answers from a small AI model on your own hardware.</p></section>
+<section class="card"><img src="/img/helmet-security.webp" alt="" width="92" height="77"><h2>Helmhaven Security</h2><p class="duo__what">The work behind it</p>
+<p>It checks your machines and apps for known flaws, and knows which ones attackers are already using. Those come first.</p>
+<p>When you approve an update, it installs it and checks that everything still works. If not, it puts the machine back the way it was.</p></section>
+</div>
+<section class="wrap flow"><h2>How they work together</h2><ol><li><h3>Security finds it</h3><p>It checks machines and apps for known flaws, and looks at what the internet can reach.</p></li><li><h3>Helmhaven tells you</h3><p>The most urgent one is at the top, and on your phone if you want.</p></li><li><h3>You say yes</h3><p>You see what will change first. Nothing is updated without you.</p></li><li><h3>Security installs it</h3><p>A snapshot, the update, then a health check. If that fails, it goes back.</p></li></ol></section>
+<section class="band"><div class="wrap plainly"><h2>Good to know first</h2><dl>
+<div><dt>Do I need both?</dt><dd>No. Helmhaven works by itself, without the flaws and the updates.</dd></div>
+<div><dt>Where does it run?</dt><dd>On your own hardware. There's no account to make with us, and no cloud of ours in between.</dd></div>
+<div><dt>Who is it for?</dt><dd>Homelabs, best with Proxmox. It isn't made for companies.</dd></div>
+<div><dt>Is it a backup?</dt><dd>No. A snapshot undoes a bad update. You still need backups, and Helmhaven tells you when one is missing.</dd></div>
+<div><dt>Who makes it?</dt><dd>One person with a homelab, and AI that writes the code. <a href="/story/">Read how it got here</a> and what broke along the way.</dd></div>
+</dl></div></section>
+<div class="wrap road__end"><h2>See it for yourself</h2><p>The demo runs in your browser, with a made-up homelab.</p><a class="cta" href="/demo/">Try the full demo</a></div>
+</main>
+<footer class="wrap foot"><p>Helmhaven is free and open source under the AGPL 3.0. This site has no cookies and no trackers.</p></footer>
+</body>
+</html>
