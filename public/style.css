@@ -127,3 +127,10 @@ dialog.stop[open]{animation:up .26s cubic-bezier(.32,.72,0,1)}dialog.stop::backd
 .tale .road__top p{max-width:38em}.tale .road__end{padding-top:72px}
 @media(max-width:380px){.top nav{gap:11px}.top .plain{font-size:15px}}
 @media(max-width:760px){.since{grid-template-columns:minmax(0,1fr);padding-block:72px}.year{padding:18px 16px}.year__grid,.year__grid div{gap:3px}.year__grid b{font-size:12px}.year i{height:16px;border-radius:4px}.tale__list{padding-block:28px 40px}.tale__list>li{display:block;padding-block:32px}.when{padding:0 0 8px}.was{grid-template-columns:minmax(0,1fr);gap:18px}.tale__made{grid-template-columns:minmax(0,1fr);padding-block:56px}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.duo .card{padding:32px}.duo h2{margin-top:22px;font-size:clamp(28px,3vw,36px)}.duo .duo__what{margin-top:6px;color:var(--green);font-weight:550}.duo p{margin-top:16px}
+.flow{padding-block:96px}.flow h2,.plainly h2{font-size:clamp(28px,3.4vw,42px)}.flow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:36px}
+.flow li{position:relative;padding-top:38px}.flow li::before{position:absolute;top:0;left:0;width:18px;height:18px;border:3px solid var(--green);border-radius:50%;content:""}.flow li:not(:last-child)::after{position:absolute;top:8px;left:26px;right:-20px;height:2px;background:var(--strong);content:""}
+.flow li p{margin-top:8px;font-size:17px}
+.plainly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:28px 56px;padding-block:80px}.plainly dl{margin:0}.plainly dl div{padding-block:18px;border-top:1px solid var(--line)}.plainly dl div:first-child{padding-top:0;border:0}.plainly dt{font-weight:620}.plainly dd{margin:6px 0 0;color:var(--soft)}
+.about .road__end{padding-top:72px}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}.duo .card{padding:24px}.flow{padding-block:64px}.flow ol{grid-template-columns:minmax(0,1fr)}.flow li{padding:0 0 28px 40px}.flow li::before{top:5px}.flow li:not(:last-child)::after{top:29px;bottom:-1px;left:8px;right:auto;width:2px;height:auto}.plainly{grid-template-columns:minmax(0,1fr);padding-block:60px}}
