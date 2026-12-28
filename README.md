@@ -13,3 +13,5 @@ Plain HTML, CSS and JavaScript in `public/`. Cloudflare puts every change on `ma
 To see it on your own computer: `python3 -m http.server -d public`, then open `http://localhost:8000`.
 
 The font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License (`public/fonts/inter-license.txt`).
+
+Helmy is Helmhaven's mascot. His design isn't free to use: all rights to his pictures and 3D model are reserved.
