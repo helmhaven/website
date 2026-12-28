@@ -14,4 +14,4 @@ To see it on your own computer: `python3 -m http.server -d public`, then open `h
 
 The font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License (`public/fonts/inter-license.txt`).
 
-Helmy, the character, is not open source. All rights to him are reserved: his pictures and 3D model may not be used anywhere else.
+Helmy is Helmhaven's mascot. His design isn't free to use: all rights to his pictures and 3D model are reserved.
