@@ -13,3 +13,5 @@ Plain HTML, CSS and JavaScript in `public/`. Cloudflare puts every change on `ma
 To see it on your own computer: `python3 -m http.server -d public`, then open `http://localhost:8000`.
 
 The font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License (`public/fonts/inter-license.txt`).
+
+Helmy, the character, is not open source. All rights to him are reserved: his pictures and 3D model may not be used anywhere else.
