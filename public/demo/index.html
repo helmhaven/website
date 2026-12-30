@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="./src/ui/themes.css" />
     <link rel="stylesheet" href="./src/ui/calm.css" />
     <link rel="stylesheet" href="./src/ui/calm/default.css" />
+    <link rel="stylesheet" href="./src/ui/calm/launcher.css" />
     <script src="./src/theme-boot.js"></script>
     <title>Helmhaven demo</title>
     <meta name="robots" content="noindex" />
@@ -165,6 +166,7 @@
       <nav class="hm-side" id="calm-side" aria-label="Menu"></nav>
 
       <header class="topbar">
+        <button class="hm-launch" type="button" hidden data-action="hm-launcher" aria-label="Back To The Launcher"><img src="./assets/helmsman-logo.png" alt="" width="351" height="231" /></button>
         <button class="hm-area" type="button" id="calm-area" data-action="hm-area-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="calm-area-menu"><img src="./assets/helmsman-logo.png" alt="" width="351" height="231" /><span class="hm-area__name"><strong id="calm-area-name">Overview</strong><small id="calm-area-under" hidden></small></span><svg aria-hidden="true"><use href="#icon-chevron"></use></svg></button>
         <a class="mobile-brand" href="#/overview" aria-label="Helmhaven media overview">
           <img src="./assets/helmsman-logo.png" alt="" width="351" height="231" />
@@ -198,7 +200,7 @@
           <i class="monitor-summary__mobile-dot health-dot is-checking" data-monitor-mobile-dot aria-hidden="true"></i>
         </div>
         <div class="topbar-actions">
-          <button class="hm-act" type="button" id="calm-act" data-action="hm-act" hidden><svg aria-hidden="true"><use href="#icon-refresh"></use></svg><span></span></button>
+          <button class="hm-act" type="button" id="calm-act" data-action="hm-act" hidden><svg aria-hidden="true"><use href="#icon-again"></use></svg><span></span></button>
           <div class="helmsman-search" id="helmsman-search" hidden>
             <button class="icon-button helmsman-search__toggle" type="button" data-action="open-helmsman-search" aria-label="Search Helmhaven" title="Search Helmhaven">
               <svg aria-hidden="true"><use href="#icon-search"></use></svg>
@@ -294,6 +296,7 @@
       <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
       <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
       <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M18.5 12A7 7 0 0 0 6 7.5L4 12m2 0a7 7 0 0 0 12 4.5L20 12"/></symbol>
+      <symbol id="icon-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9"/><path d="M19.5 4.5V9H15"/></symbol>
       <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
       <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
       <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-11Z"/></symbol>
@@ -308,6 +311,7 @@
       <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol>
       <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/></symbol>
       <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.1"/></symbol>
+      <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M13.500 9.500l2 2"/></symbol>
       <symbol id="icon-face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.500v1M15 9.500v1M9 14.500c1.700 1.400 4.300 1.400 6 0"/></symbol>
       <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/></symbol>
       <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>

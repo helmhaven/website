@@ -69,7 +69,7 @@ if (!location.hash) history.replaceState(null, "", "#/system");
 async function ready() {
   if (!navigator.serviceWorker || navigator.serviceWorker.controller) return;
   const taken = new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
-  await navigator.serviceWorker.register(script("./sw.js"));
+  await navigator.serviceWorker.register(script("./sw.js?own"));
   await taken;
 }
 // Without it only the posters are missing, so it never holds the demo up for long.

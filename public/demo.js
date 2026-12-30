@@ -197,3 +197,12 @@ const ANSWERS = [
   "Two things are under Fix now. Open Security to see them and start the updates."
 ];
 choose("asks", (index) => { $("answer").textContent = ANSWERS[index]; });
+
+// ---- One icon for both apps ----
+choose("places", (index) => {
+  const away = index === 1;
+  $("both").classList.toggle("is-away", away);
+  $("both-state").textContent = away ? "Can't Be Reached" : "2 Need You";
+  $("both-why").textContent = away ? "Join your home Wi-Fi or turn on your VPN" : "";
+  $("both-say").textContent = away ? "Security isn't on the internet, so it says how to get there." : "Both apps answer.";
+});
