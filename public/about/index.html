@@ -37,6 +37,7 @@
 <div><dt>Can one icon on my phone open both?</dt><dd>Yes, if both apps have a name under the same domain, such as app.example.com and security.example.com. Helmhaven then shows Security in its own window. Security allows that for one address only, the one you type into its settings, and asks again who you are before it changes anything. If Helmhaven is down, open Security at its own address.</dd></div>
 <div><dt>Who is it for?</dt><dd>Homelabs, best with Proxmox. It isn't made for companies.</dd></div>
 <div><dt>Is it a backup?</dt><dd>No. A snapshot undoes a bad update. You still need backups, and Helmhaven tells you when one is missing.</dd></div>
+<div><dt>What if an app keeps its data outside its container?</dt><dd>A snapshot leaves that folder out. So for apps installed with the Proxmox community scripts, Security copies the folder first and puts it back if the update fails. The app is off while it copies, and a big folder needs time and that much free space.</dd></div>
 <div><dt>Who makes it?</dt><dd>One person with a homelab, and AI that writes the code. <a href="/story/">Read how it got here</a> and what broke along the way.</dd></div>
 </dl></div></section>
 <div class="wrap road__end"><h2>See it for yourself</h2><p>The demo runs in your browser, with a made-up homelab.</p><a class="cta" href="/demo/">Try the full demo</a></div>
